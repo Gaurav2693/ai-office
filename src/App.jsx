@@ -54,13 +54,10 @@ export default function App() {
   return (
     <>
       {/* Three.js Canvas Container */}
-      <div ref={canvasRef} style={{ position: 'fixed', inset: 0, zIndex: 0 }} />
+      <div ref={canvasRef} className="scene-container" />
 
       {/* Vignette */}
-      <div style={{
-        position: 'fixed', inset: 0, zIndex: 5, pointerEvents: 'none',
-        background: 'radial-gradient(ellipse at 50% 50%, transparent 35%, rgba(0,6,16,0.5) 100%)'
-      }} />
+      <div className="scene-vignette" />
 
       {/* UI Layer */}
       <Header />
@@ -68,27 +65,16 @@ export default function App() {
       <Legend />
 
       {inMeeting && (
-        <div style={{
-          position: 'fixed', top: 20, left: 24, zIndex: 20, pointerEvents: 'none',
-        }}>
-          <div style={{
-            fontFamily: "'DM Mono', monospace", fontSize: 8, letterSpacing: 2,
-            textTransform: 'uppercase', color: '#fff',
-            background: 'linear-gradient(135deg, #0DEEF3, #448AFF)',
-            padding: '4px 12px', borderRadius: 20,
-            display: 'flex', alignItems: 'center', gap: 6,
-          }}>
-            <div style={{
-              width: 6, height: 6, borderRadius: '50%', background: '#fff',
-              animation: 'pulse 1.5s ease infinite'
-            }} />
+        <div className="meeting-badge">
+          <div className="meeting-badge-content">
+            <div className="meeting-indicator" />
             Meeting in Progress
           </div>
         </div>
       )}
 
       {/* Credit */}
-      <div style={{
+      <div className="creator-credit" style={{
         position: 'fixed', top: 20, right: 24, zIndex: 20, pointerEvents: 'none', textAlign: 'right',
         opacity: 0, animation: 'fadeUpR 1.2s ease 1.5s forwards'
       }}>
@@ -97,7 +83,7 @@ export default function App() {
       </div>
 
       {/* Hint */}
-      <div style={{
+      <div className="control-hint" style={{
         position: 'fixed', top: 72, left: '50%', transform: 'translateX(-50%)',
         fontFamily: "'DM Mono', monospace", fontSize: 8, letterSpacing: 3,
         textTransform: 'uppercase', color: 'rgba(255,255,255,0.2)',
@@ -117,7 +103,12 @@ export default function App() {
       />
 
       <button
-        onClick={() => setShowInfo(!showInfo)}
+        type="button"
+        className="info-toggle"
+        onClick={() => setShowInfo((open) => !open)}
+        aria-label={showInfo ? 'Close project information' : 'Open project information'}
+        aria-expanded={showInfo}
+        aria-controls="project-information"
         style={{
           position: 'fixed', bottom: 24, right: 24, zIndex: 25,
           width: 32, height: 32, borderRadius: '50%',

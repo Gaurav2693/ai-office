@@ -2,7 +2,7 @@ import React from 'react'
 
 export default function Header() {
   return (
-    <div style={{
+    <div className="app-header" style={{
       position: 'fixed', top: 20, left: '50%', transform: 'translateX(-50%)',
       textAlign: 'center', zIndex: 20, pointerEvents: 'none',
       opacity: 0, animation: 'fadeUp 1.2s ease 0.3s forwards'

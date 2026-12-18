@@ -23,7 +23,13 @@ const s = {
 
 export default function InfoPanel({ open }) {
   return (
-    <div style={s.panel(open)}>
+    <section
+      id="project-information"
+      className="info-panel"
+      style={s.panel(open)}
+      aria-label="Project information"
+      aria-hidden={!open}
+    >
       <div style={{ marginBottom: 16 }}>
         <div style={s.label}>Project</div>
         <div style={s.title}>THE <span style={{ color: '#0DEEF3' }}>OFFICE</span></div>
@@ -68,6 +74,6 @@ export default function InfoPanel({ open }) {
           <a style={s.link} href="https://twitter.com/GauravM2693" target="_blank" rel="noreferrer">↗ @GauravM2693</a>
         </div>
       </div>
-    </div>
+    </section>
   )
 }

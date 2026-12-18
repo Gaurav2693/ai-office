@@ -19,12 +19,12 @@ const doubled = [...messages, ...messages]
 
 export default function Ticker() {
   return (
-    <div style={{
+    <div className="deploy-ticker" style={{
       position: 'fixed', top: 55, left: 0, right: 0, zIndex: 20, pointerEvents: 'none',
       overflow: 'hidden', height: 20,
       opacity: 0, animation: 'fadeUpR 1.2s ease 2s forwards',
     }}>
-      <div style={{
+      <div className="deploy-ticker-track" style={{
         display: 'flex', gap: 40, whiteSpace: 'nowrap', width: 'max-content',
         animation: 'tickerScroll 30s linear infinite',
       }}>
