@@ -13,7 +13,7 @@ const agents = [
 
 export default function Legend() {
   return (
-    <div style={{
+    <div className="agent-legend" style={{
       position: 'fixed', bottom: 72, left: '50%', transform: 'translateX(-50%)',
       display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 14,
       zIndex: 20, pointerEvents: 'none',

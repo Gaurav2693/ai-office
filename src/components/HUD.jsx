@@ -15,21 +15,24 @@ const s = {
 
 export default function HUD({ time, timeValue, status, cyberpunk, onTimeChange, onCyberpunk }) {
   return (
-    <div style={s.hud}>
-      <span style={s.clock}>{time}</span>
-      <div style={s.div} />
+    <div className="control-hud" style={s.hud}>
+      <output className="control-clock" style={s.clock} aria-live="off">{time}</output>
+      <div className="hud-divider" style={s.div} />
       <input
         type="range" min="0" max="1440" value={timeValue} step="1"
         onChange={e => onTimeChange(parseInt(e.target.value))}
+        className="time-slider"
+        aria-label="Time of day"
+        aria-valuetext={time}
         style={{
           WebkitAppearance: 'none', appearance: 'none', width: 160, height: 2,
           borderRadius: 1, background: 'rgba(255,255,255,0.1)', outline: 'none', cursor: 'pointer',
         }}
       />
-      <div style={s.div} />
-      <span style={s.status}>{status}</span>
-      <div style={s.div} />
-      <button onClick={onCyberpunk} style={{
+      <div className="hud-divider" style={s.div} />
+      <span className="control-status" style={s.status}>{status}</span>
+      <div className="hud-divider" style={s.div} />
+      <button type="button" className="lighting-toggle" onClick={onCyberpunk} aria-pressed={cyberpunk} style={{
         background: cyberpunk ? 'rgba(13,238,243,0.15)' : 'none',
         border: `1px solid ${cyberpunk ? '#0DEEF3' : 'rgba(255,255,255,0.15)'}`,
         borderRadius: 20, padding: '4px 12px', color: '#0DEEF3',
